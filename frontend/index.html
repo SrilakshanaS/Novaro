@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Smart Study — Personalized learning platform that adapts to your style using machine learning. Get courses, learning paths, and resources tailored just for you.">
+    <title>AI Smart Study — Intelligent Learning Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animated"></div>
+
+    <main class="auth-page">
+        <div class="auth-container">
+            <!-- ── Branding Side ── -->
+            <div class="auth-branding">
+                <span class="brand-icon">🧠</span>
+                <h1>AI Smart Study</h1>
+                <p>Your personal AI tutor that adapts to how you learn. Get intelligent course recommendations, customized learning paths, and resources that evolve with you.</p>
+                <ul class="auth-features">
+                    <li>ML-powered personalized recommendations</li>
+                    <li>Adaptive learning paths based on performance</li>
+                    <li>Real-time progress tracking & analytics</li>
+                    <li>Smart weak-area detection & improvement</li>
+                    <li>Feedback-driven recommendation refinement</li>
+                </ul>
+            </div>
+
+            <!-- ── Form Side ── -->
+            <div class="auth-form-section">
+                <h2 id="auth-title">Welcome Back</h2>
+                <p class="subtitle" id="auth-subtitle">Sign in to continue your learning journey</p>
+
+                <form id="auth-form" autocomplete="off">
+                    <!-- Error message -->
+                    <div id="auth-error" class="form-error"></div>
+
+                    <!-- Register-only fields -->
+                    <div class="register-fields" id="register-fields">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name">
+                        </div>
+                    </div>
+
+                    <!-- Common fields -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <!-- Register-only extra fields -->
+                    <div class="register-fields" id="register-fields-extra">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="skill-level">Skill Level</label>
+                                <select id="skill-level">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="skills">Skills (comma-separated)</label>
+                                <input type="text" id="skills" placeholder="python, math, sql">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interests">Interests (comma-separated)</label>
+                            <input type="text" id="interests" placeholder="machine-learning, web-dev">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goals">Learning Goals</label>
+                            <input type="text" id="goals" placeholder="Become a data scientist">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="auth-submit">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="auth-toggle">
+                    <span id="toggle-text">Don't have an account?</span>
+                    <a id="toggle-link" onclick="toggleAuthMode()">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

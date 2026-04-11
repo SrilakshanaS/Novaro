@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Smart Study — Complete your onboarding assessment to personalize your learning experience.">
+    <title>Assessment — AI Smart Study</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animated"></div>
+
+    <main class="onboarding-page">
+        <!-- Progress Bar -->
+        <div class="onboarding-progress">
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="step-indicators">
+                <div class="step-dot active" data-step="1">
+                    <span class="step-num">1</span>
+                    <span class="step-label">Well-being</span>
+                </div>
+                <div class="step-dot" data-step="2">
+                    <span class="step-num">2</span>
+                    <span class="step-label">Subjects</span>
+                </div>
+                <div class="step-dot" data-step="3">
+                    <span class="step-num">3</span>
+                    <span class="step-label">Assessment</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="onboarding-container">
+            <!-- ════ STEP 1: Psychological Questionnaire ════ -->
+            <section class="onboarding-step active" id="step-1">
+                <div class="step-header">
+                    <span class="step-icon">🧠</span>
+                    <h1>How are you feeling?</h1>
+                    <p class="step-desc">Let us understand your well-being so we can personalize your learning pace. Answer honestly — there are no right or wrong answers.</p>
+                    <div class="disclaimer">
+                        <span>ℹ️</span>
+                        <span>This is a brief wellness check, not a clinical assessment. Your responses help us adjust your study experience.</span>
+                    </div>
+                </div>
+                <div class="questions-container" id="psych-questions"></div>
+                <div class="step-actions">
+                    <div></div>
+                    <button class="btn btn-primary" id="btn-step1-next" onclick="goToStep(2)" disabled>
+                        Continue <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ════ STEP 2: Subject Selection ════ -->
+            <section class="onboarding-step" id="step-2">
+                <div class="step-header">
+                    <span class="step-icon">📝</span>
+                    <h1>Choose Your Subjects</h1>
+                    <p class="step-desc">Select <strong>2 to 4 subjects</strong> you'd like to be tested on. This helps us understand your current level in each area.</p>
+                </div>
+                <div class="subject-grid" id="subject-grid"></div>
+                <div class="subject-count" id="subject-count">0 of 2–4 selected</div>
+                <div class="step-actions">
+                    <button class="btn btn-secondary" onclick="goToStep(1)">
+                        <span class="btn-arrow">←</span> Back
+                    </button>
+                    <button class="btn btn-primary" id="btn-step2-next" onclick="goToStep(3)" disabled>
+                        Start Tests <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ════ STEP 3: Subject Tests ════ -->
+            <section class="onboarding-step" id="step-3">
+                <div class="step-header">
+                    <span class="step-icon">✍️</span>
+                    <h1 id="test-title">Subject Test</h1>
+                    <p class="step-desc" id="test-desc">Answer each question to the best of your ability.</p>
+                </div>
+
+                <!-- Subject tabs -->
+                <div class="test-tabs" id="test-tabs"></div>
+
+                <!-- Question area -->
+                <div class="test-question-area" id="test-question-area"></div>
+
+                <div class="step-actions">
+                    <button class="btn btn-secondary" onclick="goToStep(2)">
+                        <span class="btn-arrow">←</span> Back
+                    </button>
+                    <button class="btn btn-primary" id="btn-submit" onclick="submitAssessment()" disabled>
+                        Submit Assessment <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ════ RESULTS (shown after submission) ════ -->
+            <section class="onboarding-step" id="step-results" style="display:none;">
+                <div class="step-header">
+                    <span class="step-icon">🎉</span>
+                    <h1>Assessment Complete!</h1>
+                    <p class="step-desc">Here's a summary of your results. Your learning experience will be personalized based on these insights.</p>
+                </div>
+                <div class="results-container" id="results-container"></div>
+                <div class="step-actions" style="justify-content:center;">
+                    <button class="btn btn-primary btn-lg" onclick="goToDashboard()">
+                        Go to Dashboard <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/onboarding.js"></script>
+</body>
+</html>

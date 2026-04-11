@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Smart Study Dashboard — View your personalized course recommendations, learning path, progress analytics, and more.">
+    <title>Dashboard — AI Smart Study</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animated"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Feedback Modal -->
+    <div class="modal-overlay" id="feedback-modal">
+        <div class="modal">
+            <h3>📝 Rate this Course</h3>
+            <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1rem;" id="modal-course-title"></p>
+            
+            <div class="star-rating" id="star-rating">
+                <input type="radio" name="rating" value="5" id="star5"><label for="star5">★</label>
+                <input type="radio" name="rating" value="4" id="star4"><label for="star4">★</label>
+                <input type="radio" name="rating" value="3" id="star3" checked><label for="star3">★</label>
+                <input type="radio" name="rating" value="2" id="star2"><label for="star2">★</label>
+                <input type="radio" name="rating" value="1" id="star1"><label for="star1">★</label>
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <textarea id="feedback-comment" placeholder="Any additional comments? (optional)"></textarea>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeFeedbackModal()">Cancel</button>
+                <button class="btn btn-primary" id="submit-feedback-btn" onclick="submitModalFeedback()">Submit Feedback</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- ══════════ Sidebar ══════════ -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🧠</span>
+                <h2>AI Smart Study</h2>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link active" data-section="overview" onclick="switchSection('overview')">
+                        <span class="nav-icon">📊</span>
+                        <span>Overview</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="recommendations" onclick="switchSection('recommendations')">
+                        <span class="nav-icon">🎯</span>
+                        <span>Recommendations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="learning-path" onclick="switchSection('learning-path')">
+                        <span class="nav-icon">🗺️</span>
+                        <span>Learning Path</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="progress" onclick="switchSection('progress')">
+                        <span class="nav-icon">📈</span>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="profile" onclick="switchSection('profile')">
+                        <span class="nav-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="courses" onclick="switchSection('courses')">
+                        <span class="nav-icon">📚</span>
+                        <span>All Courses</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">?</div>
+                    <div class="user-meta">
+                        <div class="user-name" id="sidebar-user-name">Loading...</div>
+                        <div class="user-level" id="sidebar-user-level">—</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary btn-sm btn-full" onclick="logout()">
+                    <span>🚪</span> <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ══════════ Main Content ══════════ -->
+        <main class="main-content">
+
+            <!-- ── OVERVIEW SECTION ── -->
+            <section class="dashboard-section active" id="section-overview">
+                <div class="section-header">
+                    <h1>👋 Welcome back, <span id="welcome-name">Student</span></h1>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid" id="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-value" id="stat-courses">0</div>
+                        <div class="stat-label">Courses Explored</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value" id="stat-time">0h</div>
+                        <div class="stat-label">Total Study Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-value" id="stat-score">0%</div>
+                        <div class="stat-label">Avg Quiz Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="stat-completed">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+
+                <!-- Quick Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>📈 Quiz Score Trend</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-quiz-trend"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>⏰ Time per Category</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-time-category"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="chart-card">
+                    <h3>🕐 Recent Activity</h3>
+                    <ul class="activity-list" id="activity-list">
+                        <li class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <p>No recent activity</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ── RECOMMENDATIONS SECTION ── -->
+            <section class="dashboard-section" id="section-recommendations">
+                <div class="section-header">
+                    <h1>🎯 Personalized Recommendations</h1>
+                    <button class="btn btn-primary btn-sm" onclick="refreshRecommendations()">
+                        🔄 Refresh
+                    </button>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;" id="rec-confidence-msg">
+                    Generating your personalized recommendations...
+                </p>
+                <div class="recommendations-grid" id="recommendations-grid">
+                    <div class="loading-spinner"><div class="spinner"></div></div>
+                </div>
+            </section>
+
+            <!-- ── LEARNING PATH SECTION ── -->
+            <section class="dashboard-section" id="section-learning-path">
+                <div class="section-header">
+                    <h1>🗺️ Your Learning Path</h1>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">
+                    A personalized, ordered sequence of courses optimized for your learning goals and current skill level.
+                </p>
+                <div class="learning-path-container" id="learning-path-container">
+                    <div class="loading-spinner"><div class="spinner"></div></div>
+                </div>
+            </section>
+
+            <!-- ── ANALYTICS SECTION ── -->
+            <section class="dashboard-section" id="section-progress">
+                <div class="section-header">
+                    <h1>📈 Learning Analytics</h1>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>🎯 Skill Radar</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-skill-radar"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>📊 Weekly Activity</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-weekly"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>📂 Category Progress</h3>
+                        <div id="category-progress-list" style="max-height: 300px; overflow-y: auto;">
+                            <div class="loading-spinner"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>🏅 Achievement Summary</h3>
+                        <div id="achievement-summary">
+                            <div class="loading-spinner"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── PROFILE SECTION ── -->
+            <section class="dashboard-section" id="section-profile">
+                <div class="section-header">
+                    <h1>👤 Your Profile</h1>
+                </div>
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <h3>📋 Personal Information</h3>
+                        <div id="profile-info">
+                            <div class="loading-spinner"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                    <div class="profile-card">
+                        <h3>🎯 Learning Goals</h3>
+                        <div id="profile-goals">
+                            <div class="loading-spinner"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                    <div class="profile-card">
+                        <h3>🛠️ Skills</h3>
+                        <div id="profile-skills">
+                            <div class="loading-spinner"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                    <div class="profile-card">
+                        <h3>💡 Interests</h3>
+                        <div id="profile-interests">
+                            <div class="loading-spinner"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── ALL COURSES SECTION ── -->
+            <section class="dashboard-section" id="section-courses">
+                <div class="section-header">
+                    <h1>📚 Course Catalog</h1>
+                </div>
+                <div class="recommendations-grid" id="all-courses-grid">
+                    <div class="loading-spinner"><div class="spinner"></div></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/recommendations.js"></script>
+    <script src="js/learning-path.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
